@@ -8,9 +8,9 @@ globalThis.document={createElement:()=>createCanvas(1,1)}
 for(const compact of [true,false]){
  const {scene,camera,pose,machine}=build(compact)
  let count=0,triangles=0
- scene.traverse(o=>{if(o.isMesh){count++;triangles+=(o.geometry.index?.count||o.geometry.attributes.position.count)*(o.count||1)/3}})
+ scene.traverse(o=>{if(o.isMesh){count++;triangles+=(o.geometry.index?.count||o.geometry.attributes.position.count)*(o.isInstancedMesh?o.instanceMatrix.count:1)/3}})
  console.log({compact,count,triangles,compressedBytes:gzipSync(readFileSync('dist/washer.js')).length})
- assert(triangles<85000&&count<60)
+ assert(triangles<(compact?55000:85000)&&count<60)
  const visible=new T.Vector3()
  let mx=0,my=0,turn=0,last
  for(const aspect of (compact?[1.04,.82]:[.8,1,1.36])){
@@ -71,7 +71,8 @@ for(const p of [.32,.79,1,.18,0]){
 }
 motion.matches=true;motion.dispatchEvent(new dom.window.Event('change'))
 doc.querySelector('[data-phase=".97"]').click();flush()
-assert.equal(doc.querySelector('[aria-pressed=true]').textContent,'Peras')
+assert.equal(doc.querySelector('[data-phase][aria-pressed=true]').getAttribute('aria-label'),'Peras')
+assert.equal(doc.querySelector('.phases').textContent.trim(),'')
 stage.querySelector('canvas').dispatchEvent(new dom.window.Event('webglcontextlost'))
 assert(!track.classList.contains('ready'))
 assert(renderCount>5)
