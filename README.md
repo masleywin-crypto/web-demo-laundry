@@ -2,6 +2,20 @@
 
 Demo statis berbahasa Indonesia. Publikasikan folder `dist` sebagai direktori web. Semua gambar, harga, lokasi dan penawaran bersifat ilustratif.
 
+## Deploy ke Netlify
+
+### Upload manual
+
+1. Unduh ZIP dari menu **Code → Download ZIP** di GitHub, lalu ekstrak.
+2. Buka [Netlify Drop](https://app.netlify.com/drop) dan seret folder **`dist`** dari hasil ekstraksi. Pastikan `index.html` berada langsung di dalam folder yang diunggah.
+3. Coba buka `/faq/` dan `/layanan/kiloan/` langsung dari alamat situs, lalu muat ulang halaman.
+
+Folder `dist` sudah berisi sembilan halaman beserta asetnya. Jika mengubah kode sumber sendiri, jalankan langkah pengembangan di bawah sebelum mengunggah ulang.
+
+### Deploy otomatis dari GitHub
+
+Hubungkan repositori `masleywin-crypto/web-demo-laundry` dan pilih cabang `main`. Biarkan direktori dasar di root repositori. File `netlify.toml` mengatur Node.js 24, perintah `npm run build && npm test`, dan folder publikasi `dist`. Jika pengujian gagal, periksa log build sebelum mencoba lagi.
+
 ## Pengembangan
 
 Gunakan Node.js 24. Jalankan `npm ci`, `npm run build`, lalu `npm test`. Untuk pratinjau lokal gunakan `python -m http.server 8080 --directory dist` lalu buka http://localhost:8080.
