@@ -241,3 +241,38 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.95rem;ba
 @media(prefers-reduced-motion:no-preference){
  .wash-track.ready::after{content:"";display:block;height:clamp(760px,143svh,1520px)}
 }
+
+/* Halaman informasi */
+.inside h1{font-size:clamp(2.55rem,5vw,5rem);margin:0 0 20px}
+.splash,.detail,.express,.portals>*{background:var(--pale)}
+.splash{text-align:center;padding:clamp(42px,5vw,76px) 0;background:radial-gradient(circle at 10% 45%,#fff9 0 4%,transparent 4.2%),radial-gradient(circle at 92% 76%,#fff7 0 7%,transparent 7.2%),linear-gradient(110deg,#edfaff,#afe2ff)}
+.splash p{max-width:54ch;margin:auto}
+.inside .services{margin-top:0}
+.more,.portals b,.portals button{color:var(--blue);font-weight:750;display:inline-block}
+.more:hover,.portals button:hover,.services h3 a:hover{text-decoration:underline}
+.info .more{margin-top:14px;font-size:.92rem}
+.jump{margin-top:30px}
+.promo .jump{margin:0 auto 42px}
+.promo .more{color:white}
+.promo:has(.jump) .pad{padding-bottom:26px}
+.portals,.express{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.portals,.express{margin-bottom:60px}
+.portals>*{border-radius:26px;padding:clamp(24px,3vw,44px)}
+.portals>:nth-child(4n+2),.portals>:nth-child(4n+3){background:#d5f9f0}
+.portals i{font-size:2rem;color:var(--blue);margin-bottom:16px}
+.portals p,.notes p{margin:14px 0 20px}
+.portals button{padding:10px 14px;background:white;border-radius:22px;margin:4px 6px 0 0}
+#outlets{margin:32px auto 0}
+.express{display:flex;align-items:center;justify-content:space-between;padding:28px;border-radius:24px}
+.express .primary{flex-shrink:0}
+.detail img{width:100%;display:block;border-radius:30px;aspect-ratio:1.22;object-fit:cover}
+.detail .duo{align-items:center}
+.detail h3{color:var(--blue)}
+.notes{max-width:780px}
+.inside #faq{align-items:start}
+@media(max-width:760px){
+ .portals{grid-template-columns:1fr}
+ .express{flex-direction:column;align-items:start;gap:14px}
+ .inside h1{font-size:clamp(2.2rem,9vw,3.5rem)}
+ .info .more{font-size:.875rem}
+}

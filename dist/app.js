@@ -1,11 +1,5 @@
 // Isi dengan nomor WhatsApp bisnis dalam format internasional (62...) untuk menerima draf.
 const whatsapp=''
-const services=[
- ['Laundry Kiloan',8000,'kg','2 hari','Cuci, kering, setrika, dan lipat untuk baju harian. Minimal 3 kg.'],
- ['Laundry Satuan',15000,'helai','2 hari','Kemeja kerja dan blus biasa, disetrika lalu digantung.'],
- ['Cuci Sepatu',45000,'pasang','3 hari','Perawatan bagian luar, sol, dan tali sepatu berbahan kanvas.'],
- ['Bed Cover',55000,'buah','3 hari','Cuci dan keringkan bed cover ukuran single atau double.']
-]
 const promos=[
  ['BILAS20','Diskon pertama 20%','Untuk pesanan pertama. Hemat hingga Rp20.000 dari biaya layanan.'],
  ['CUCI10','Potongan Rp10.000','Untuk pesanan minimal Rp75.000 sebelum biaya antar jemput.']
@@ -31,8 +25,7 @@ const all=s=>[...document.querySelectorAll(s)]
 const rupiah=v=>'Rp'+v.toLocaleString('id-ID')
 const icon=n=>'<i aria-hidden="true">'+icons[n]+'</i>'
 all('[data-i]').forEach(e=>e.innerHTML=icons[e.dataset.i])
-$('#cards').innerHTML=services.map(([name,price,unit,time,desc],i)=>`<article><img src="pic${i}.webp" width="627" height="627" alt="" loading="lazy" style="height:auto"><div class="info"><h3>${name}</h3><p>${desc}</p><small>${icon('clock-3')}${time}</small><div class="price"><span><b>${rupiah(price)}</b> /${unit}</span><button data-item="${i}" aria-label="Pilih ${name}">${icon('plus')}</button></div></div></article>`).join('')
-$('#coupons').innerHTML=promos.map(([code,title,desc],i)=>`<article>${icon(i?'wallet':'gift')}<h3>${title}</h3><p>${desc}</p><button data-promo="${i}">Pakai ${code}</button></article>`).join('')
+if($("#coupons"))$('#coupons').innerHTML=promos.map(([code,title,desc],i)=>`<article>${icon(i?'wallet':'gift')}<h3>${title}</h3><p>${desc}</p><button data-promo="${i}">Pakai ${code}</button></article>`).join('')
 const motion=matchMedia('(prefers-reduced-motion: reduce)')
 let offerIndex=0
 setInterval(()=>{
@@ -49,20 +42,15 @@ function menu(open){
 }
 document.addEventListener('click',e=>menu(e.target.closest('.menu')&&!$('#nav').classList.contains('open')?true:false))
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
-const links=all('nav a')
-function highlight(){
- const current=links.filter(a=>$(a.hash).getBoundingClientRect().top<=135).pop()||links[0]
- links.forEach(a=>a.classList.toggle('active',a===current))
-}
-addEventListener('scroll',highlight,{passive:true});highlight()
 const area=$('#area'),district=$('#district')
-area.innerHTML=district.innerHTML=zones.map(([name],i)=>`<option value="${i}">${name}</option>`).join('')
+district.innerHTML=zones.map(([name],i)=>`<option value="${i}">${name}</option>`).join('')
 function branch(){
  const [name,place]=zones[area.value]
  $('#branch').innerHTML=`<h3>Bilas ${place}</h3><p>${name} masuk area jemput cabang ${place}. Antar jemput gratis untuk pesanan mulai Rp40.000.</p><p><b>Slot penjemputan</b><br>08.00–11.00 · 11.00–14.00 · 14.00–17.00</p>`
  district.value=area.value
 }
-area.onchange=branch;branch()
+if(area){area.innerHTML=district.innerHTML;area.onchange=branch;branch()}
+if($("#answers")){
 let category='Semua'
 const filters=['Semua',...new Set(faq.map(x=>x[0]))]
 $('#filters').innerHTML=filters.map(t=>'<button>'+t+'</button>').join('')
@@ -74,6 +62,7 @@ function search(){
  if($('#reset'))$('#reset').onclick=()=>{category='Semua';$('#query').value='';search()}
 }
 $('#query').oninput=search;all('#filters button').forEach(b=>b.onclick=()=>{category=b.textContent;search()});search()
+}
 const order=$('#order'),code=$('#code'),fast=$('#fast'),date=$('#date'),slot=$('#slot')
 let qty=[3,0,0,0]
 code.innerHTML='<option value="">Tanpa promo</option>'+promos.map(([key])=>'<option>'+key+'</option>').join('')
@@ -149,3 +138,17 @@ $('#copy').onclick=async()=>{
 let craft
 function sync(){craft?.destroy();craft=motion.matches?null:window.ScrollCraft?.mount($('main'))}
 motion.addEventListener('change',sync);sync()
+if($('#outlets')){
+ for(const place of new Set(zones.map(z=>z[1]))){
+  const card=document.createElement('article')
+  card.innerHTML='<h3>'+place+'</h3><p>Pilih kecamatan untuk menjemput cucian di rumahmu.</p>'
+  zones.forEach(([name,branchName],index)=>{
+   if(place!==branchName)return
+   const button=document.createElement('button')
+   button.textContent=name+' →'
+   button.onclick=()=>{area.value=index;branch();show()}
+   card.append(button)
+  })
+  $('#outlets').append(card)
+ }
+}

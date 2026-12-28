@@ -1,0 +1,31 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laundry Kiloan | Bilas Laundry</title>
+<meta name="description" content="Cuci, kering, setrika, dan lipat untuk baju harian. Minimal 3 kg.">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#1659ed">
+<link rel="preload" as="font" crossorigin href="../../display.woff2"><link rel="stylesheet" href="../../style.css">
+<script defer src="../../icons.js"></script><script defer src="../../scrollcraft.js"></script><script defer src="../../catalog.js"></script><script defer src="../../app.js"></script></head>
+<body class="inside">
+<a class="announcement" href="../../promo/"><i data-i="ticket"></i><span id="offer">Diskon 20% untuk cucian pertamamu!</span> <u>Lihat promo</u></a>
+<header><div class="wrap bar">
+<a class="logo" href="../../" aria-label="Bilas Laundry, beranda"><svg viewBox="0 0 52 52" width="48" aria-hidden="true"><rect x="2" y="3" width="47" height="46" rx="15" fill="currentColor"/><circle cx="25.5" cy="28" r="15" fill="white"/><path d="M13 27Q20 23 26 27T38 26A12.5 12.5 0 0 1 13 27" fill="#78dafa"/><path d="M20 30Q25 37 31 30" fill="none" stroke="#122e73" stroke-width="2.4" stroke-linecap="round"/><circle cx="20" cy="23" r="2"/><circle cx="31" cy="23" r="2"/><path d="M13 10h8" stroke="white" stroke-width="3" stroke-linecap="round"/><circle cx="37" cy="10" r="2" fill="#ffe251"/></svg>Bilas<span>.</span></a>
+<nav id="nav"><a href="../../">Beranda</a><a href="../../layanan/" class="active" aria-current="page">Layanan & Harga</a><a href="../../promo/">Promo</a><a href="../../lokasi/">Lokasi</a><a href="../../faq/">FAQ</a></nav>
+<button class="primary" data-order><i data-i="truck"></i>Pesan Jemput</button><button class="menu" aria-label="Buka navigasi" aria-expanded="false" aria-controls="nav"><i data-i="menu"></i></button>
+</div></header>
+<main><section class="detail"><div class="wrap duo pad"><div><img src="../../pic0.webp" width="627" height="627" alt="" style="height:auto"></div><div><a class="kicker" href="../../layanan/">← Layanan & harga</a><h1>Laundry Kiloan</h1><h3>Rp8.000/kg · 2 hari</h3><p>Cuci, kering, setrika, dan lipat untuk baju harian. Minimal 3 kg.</p><button class="primary" data-item="0">Hitung biaya laundry kiloan</button></div></div></section>
+ <section class="wrap pad notes"><h2>Sebelum dijemput</h2><p>Kosongkan saku dan pisahkan pakaian yang mudah luntur. Beri tahu kami kalau kamu ingin cucian tanpa pewangi.</p><p>Butuh cepat? Pilih express 6 jam dengan tambahan Rp6.000/kg dan jadwal jemput pagi.</p><a class="more" href="../../lokasi/">Cek area jemput <span aria-hidden="true">→</span></a></section><section class="bottom"><h2>Tumpukan baju sudah tinggi?</h2><button data-order class="primary"><i data-i="calendar-days"></i>Jadwalkan Jemput</button></section>
+</main>
+<footer class="wrap"><div><strong>Bilas Laundry</strong><p>Demo Mubarok Web Development. Cabang, harga, promo, dan kebijakan bersifat ilustratif. Tidak ada transaksi nyata.</p></div><a href="../../layanan/">Layanan</a><a href="../../promo/">Promo</a><a href="../../lokasi/">Lokasi</a><a href="../../faq/">FAQ</a></footer>
+<dialog id="order" aria-labelledby="title"><div class="modalhead"><h3 id="title">Hitung biaya</h3><button aria-label="Tutup" id="close"><i data-i="x"></i></button></div>
+<form id="book">
+<div id="estimate"><p id="hint">Atur jumlah cucianmu. Harga akhir mengikuti hasil timbang dan pemeriksaan.</p>
+<div id="items"></div><label class="row" id="fastlabel"><input id="fast" type="checkbox">Express kiloan 6 jam (+Rp6.000/kg)</label>
+<label>Pilih promo<select id="code"></select></label></div>
+<div id="pickup" hidden><p>Simulasi penjemputan. Gunakan data contoh.</p>
+<label>Nama<input id="customer" autocomplete="off" required pattern=".*\S.*" maxlength="60" placeholder="Nama penerima"></label>
+<label>Kecamatan<select id="district"></select></label>
+<label>Alamat penjemputan<textarea id="address" maxlength="300" required placeholder="Nama jalan, nomor rumah, dan patokan"></textarea></label>
+<div class="pair"><label>Tanggal<input id="date" type="date" required></label><label>Waktu (WIB)<select id="slot"></select></label></div>
+<label>Catatan (opsional)<input id="note" maxlength="200" placeholder="Misalnya, tanpa pewangi"></label></div>
+<div id="bill" aria-live="polite"></div>
+<div class="buttons"><button type="button" id="back" hidden>Kembali</button><button type="button" class="primary" id="next">Pilih jadwal</button><button class="primary" id="review" hidden>Tinjau pesanan</button></div></form>
+<div id="summary" hidden><p id="disclaimer">Demo saja. Pesanan ini belum dikirim ke laundry.</p><pre id="message"></pre><div class="buttons"><button id="edit">Ubah</button><button class="primary" id="copy"><i data-i="copy"></i>Salin pesan</button><a class="primary" id="wa" hidden target="_blank" rel="noopener">WhatsApp</a></div><p role="status" id="status"></p></div></dialog> </body></html>

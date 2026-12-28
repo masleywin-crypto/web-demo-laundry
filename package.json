@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "esbuild src/main.js --bundle --minify --format=esm --outfile=dist/washer.js",
+    "build": "node src/pages.mjs && esbuild src/main.js --bundle --minify --format=esm --outfile=dist/washer.js",
     "test": "node tests.mjs"
   },
   "dependencies": {
