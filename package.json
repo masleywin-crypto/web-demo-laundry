@@ -1,0 +1,17 @@
+{
+  "name": "bilas-laundry",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=esm --outfile=dist/washer.js",
+    "test": "node tests.mjs"
+  },
+  "dependencies": {
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "@napi-rs/canvas": "1.2.1",
+    "jsdom": "31.3.0"
+  }
+}
