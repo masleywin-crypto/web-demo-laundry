@@ -6,6 +6,10 @@ const stage=track.querySelector('.appliance'),switcher=track.querySelector('.spi
 const dots=[...track.querySelectorAll('[data-phase]')]
 const reduce=matchMedia('(prefers-reduced-motion: reduce)')
 const small=matchMedia('(max-width: 760px), (pointer: coarse)').matches
+if(small&&ctx){
+ film.width=560;film.height=448
+ ctx.scale(.7,.7)
+}
 const blobs=new Map(),cache=new Map(),pending=new Set()
 let active=true,manual=false,loaded=false,raf=0,current=0,goal=0,displayed=-1,requested=-1
 const clamp=x=>Math.min(1,Math.max(0,x))
@@ -54,9 +58,9 @@ function trail(id,front){
 function show(id){
  const bitmap=cache.get(id)
  if(!bitmap||manual||id===displayed||reduce.matches||!active)return
- ctx.clearRect(0,0,film.width,film.height)
+ ctx.clearRect(0,0,800,640)
  trail(id,false)
- ctx.drawImage(bitmap,0,0)
+ ctx.drawImage(bitmap,0,0,800,640)
  trail(id,true)
  displayed=id
  film.hidden=false
@@ -120,13 +124,14 @@ async function load(){
  if(!ctx||!window.createImageBitmap||busy||manual||reduce.matches||!active)return
  busy=true
  try{
-  if(!blobs.size)await pack('key')
+  if(!blobs.size)await pack(small?'mobile-key':'key')
   if(!manual&&!reduce.matches&&ctx&&window.createImageBitmap){
    track.classList.add('ready','cinematic')
    layout()
   }
-  for(const [id,name] of [[2,'even-a'],[50,'even-b'],[1,'odd-a'],[49,'odd-b']]){
-   if((small&&id%2)||!active||manual||reduce.matches)break
+  const packs=small?[[2,'mobile-even']]:[[2,'even-a'],[50,'even-b'],[1,'odd-a'],[49,'odd-b']]
+  for(const [id,name] of packs){
+   if(!active||manual||reduce.matches)break
    if(!blobs.has(id)){await pack(name);schedule()}
   }
  }catch{/* Keep the best available sequence, or the poster on network failure. */}

@@ -56,7 +56,7 @@ function fascia(root,white,silver,ink,rubber){
  box(root,rubber,.39,.038,.014,-.665,.972,.929)
  box(root,silver,.388,.012,.016,-.665,.957,.933)
  const label=texture(1024,184,g=>{
-  g.fillStyle='#1357df';g.font='bold 57px sans-serif';g.fillText('Bilas.',39,92)
+  g.fillStyle='#003481';g.font='bold 57px sans-serif';g.fillText('Bilas.',39,92)
   g.fillStyle='#1a3151';g.font='bold 16px sans-serif';g.fillText('10 kg',235,89)
   g.font='16px sans-serif'
   for(let i=0;i<5;i++){
@@ -99,7 +99,7 @@ function fascia(root,white,silver,ink,rubber){
  }
 }
 function hardware(root,split){
- const white=paint(0xf5f8ff,.18,.25),silver=paint(0xc9d5ed,.91,.2),ink=paint(0x142437,.4,.26)
+ const white=paint(0xa5b5c9,.64,.29),silver=paint(0xd3dced,.93,.16),ink=paint(0x101c2b,.5,.17)
  const rubber=paint(0x17202b,.04,.58),line=paint(0x596978,.42,.38)
  box(root,white,2,2.63,1.43,0,-.05,-.176,.04)
  box(root,ink,1.98,.032,1.77,0,1.27,-.005)
@@ -219,7 +219,9 @@ function knit(color,i){
   g.strokeRect(2,18,252,220)
   const image=g.getImageData(0,0,w,h)
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){
-   const gain=.95+.13*rand()+.075*sin(x*PI*.5+Math.cos(y*PI*.5))+.04*cos(y*PI)
+   const thread=sin(x*PI*.5+1.4*cos(y*PI*.5))
+   const seam=Math.min(Math.abs(y-21),Math.abs(y-230))
+   const gain=(.91+.15*rand()+.14*thread+.06*cos(y*PI))*(seam<2?1.24:seam<5?.66:1)
    for(let c=0;c<3;c++)image.data[4*(y*w+x)+c]*=gain
   }
   g.putImageData(image,0,0)
@@ -230,17 +232,18 @@ function knit(color,i){
 function garment(wash,color,i,small){
  // A compressed bundle with continuous front/back surfaces. Its UVs follow
  // the folds, so the ribbed seams turn with the load rather than the camera.
- const g=new T.SphereGeometry(1,small?32:44,small?19:25)
+ const g=new T.SphereGeometry(1,small?32:48,small?19:28)
  const pos=g.attributes.position,uv=g.attributes.uv
  const base=new Float32Array(pos.array.length)
  const colors=[]
  for(let j=0;j<pos.count;j++){
   const u=pos.getX(j),v=pos.getY(j),w=pos.getZ(j)
-  const ridge=sin(9*u+2.7*v+i)+.43*sin(16*u-5*v+2*i)
+  const pleat=sin(24*u+4*sin(v*3+i)+i*2)
+  const ridge=sin(9*u+2.7*v+i)+.43*sin(16*u-5*v+2*i)+.23*pleat
   const roll=sin(8*v+3*u+i)
   const x=.334*u+.038*roll+.027*sin(4*v+i)
   const y=.171*v+.065*sin(5*u+i)+.04*ridge+.013*roll
-  const z=.075*w+.026*ridge+.018*roll+.018*cos(14*v+u)
+  const z=.075*w+.026*ridge+.018*roll+.018*cos(14*v+u)+.009*pleat*w
   const occlusion=.84+.095*ridge+.048*roll
   colors.push(occlusion,occlusion,occlusion)
   pos.setXYZ(j,x,y,z)
@@ -311,11 +314,11 @@ function liquid(wash,small){
  const bubbles=Array.from({length:count},()=>[random(),random(),random(),random()])
  const wave=(x,t)=>.033*sin(x*6.8+t)+.013*sin(x*16-t*1.27)+.007*cos(x*29+t*.55)
  return (p,t,spin)=>{
-  const level=-.21+.102*sin(p*PI)-.43*spin
+  const level=-.175+.087*sin(p*PI)-.54*spin
   const waveHeight=1.05+.52*sin(t*.34)-.74*spin
   const height=x=>level+waveHeight*wave(x,t)+x*.05*cos(t)
   water.visible=level>-.599
-  water.material.opacity=.59+.1*sin(t)
+  water.material.opacity=.55+.09*sin(t)
   const extent=Math.sqrt(Math.max(.001,.591**2-level**2))
   for(let i=0;i<=nx;i++){
    const x=(2*i/nx-1)*extent
@@ -334,9 +337,9 @@ function liquid(wash,small){
    const x=(a-.5)*1.17+.05*sin(t*.59+c*5)
    const splash=i%7===0
    const flight=(b+t*.18)%1
-   const crest=(.075+.049*sin(t+x*6))*(1-spin)
+   const crest=(.104+.066*sin(t+x*6))*(1-spin)
    const y=height(x)+(splash?4*flight*(1-flight)*d*.35:b*b*crest)-.024
-   const r=(.004+.024*c*c*c)*(splash?.5:1)
+   const r=(.005+.029*c*c*c)*(splash?.5:1)
    if(Math.abs(y)>.59||x*x+y*y>(.594-r)**2)continue
    tmp.position.set(x,y,.44+.025*d)
    tmp.scale.set(r,r*(splash?1.32:.9),r)
@@ -375,6 +378,8 @@ function door(wash){
     float pane=smoothstep(-.66,-.61,u)*(1.-smoothstep(-.33,-.23,u));
     pane+=.65*smoothstep(-.78,-.764,u)*(1.-smoothstep(-.72,-.69,u));
     pane*=smoothstep(-.36,.74,R.y);
+    float strip=R.x-.29*R.y;
+    pane+=.48*smoothstep(.38,.415,strip)*(1.-smoothstep(.50,.53,strip))*smoothstep(-.46,.61,R.y);
     diffuseColor.a=clamp(.16+.48*edge+pane*.24,.16,.7);
     outgoingLight+=vec3(.7,.86,1.)*(pane*.96+edge*.6); }
     #include <opaque_fragment>
@@ -411,7 +416,7 @@ export function build(small=false,split=false){
  })
  env.mapping=T.EquirectangularReflectionMapping
  scene.environment=env;scene.environmentIntensity=.57
- function pose(progress,aspect=1,offset=0){
+ function pose(progress,aspect=1,offset=0,drain){
   const p=T.MathUtils.clamp(progress,0,1)
   const orbit=smooth(p,.20,.67),phase=p*tau*4.5
   display(p<.26?0:p<.7?1:2)
@@ -420,7 +425,7 @@ export function build(small=false,split=false){
   const rotation=phase+.5*sin(phase)+spin*tau*1.4
   rotor.rotation.z=rotation
   shirts.forEach(update=>update(rotation,spin,1-spin))
-  fill(p,phase,spin)
+  fill(p,phase,drain??spin)
   const zoom=sin(PI*smooth(p,.64,1))**2
   camera.aspect=aspect;camera.updateProjectionMatrix()
   const distance=Math.max(7.9,7.7/aspect)-zoom*.84

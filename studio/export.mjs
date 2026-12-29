@@ -37,7 +37,8 @@ write('mesh.json',JSON.stringify(objects))
 const foam=wash.children.find(m=>m.isInstancedMesh),matrix=new T.Matrix4()
 for(let i=0;i<=96;i++){
  const p=i/96
- pose(p*.82)
+ const drain=T.MathUtils.smoothstep(p,.12,.31)*(1-T.MathUtils.smoothstep(p,.72,.88))
+ pose(p*.9,1,0,drain)
  const anim={}
  for(const [id,o] of motion){
   const geo=o.geometry.clone().applyMatrix4(o.matrix).translate(0,-.115,.55)
@@ -49,5 +50,5 @@ for(let i=0;i<=96;i++){
   const a=matrix.elements
   bubbles.push([a[12],a[13]-.115,a[14]+.55,a[0]])
  }
- write(i+'.json',JSON.stringify({anim,bubbles}))
+ write(i+'.json',JSON.stringify({anim,bubbles,drain}))
 }
