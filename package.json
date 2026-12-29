@@ -4,14 +4,16 @@
   "type": "module",
   "scripts": {
     "build": "node src/pages.mjs && esbuild src/main.js --bundle --minify --format=esm --outfile=dist/washer.js",
-    "test": "node tests.mjs"
+    "test": "node tests.mjs",
+    "guidance": "modern-web-guidance"
   },
   "dependencies": {
     "three": "0.188.0"
   },
   "devDependencies": {
-    "esbuild": "0.28.2",
     "@napi-rs/canvas": "1.2.1",
-    "jsdom": "31.3.0"
+    "esbuild": "0.28.2",
+    "jsdom": "31.3.0",
+    "modern-web-guidance": "1.0.0"
   }
 }
