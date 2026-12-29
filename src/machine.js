@@ -98,7 +98,7 @@ function fascia(root,white,silver,ink,rubber){
   drawScreen(screen.image.getContext('2d'),step);screen.needsUpdate=true;previous=step
  }
 }
-function hardware(root){
+function hardware(root,split){
  const white=paint(0xf5f8ff,.18,.25),silver=paint(0xc9d5ed,.91,.2),ink=paint(0x142437,.4,.26)
  const rubber=paint(0x17202b,.04,.58),line=paint(0x596978,.42,.38)
  box(root,white,2,2.63,1.43,0,-.05,-.176,.04)
@@ -152,7 +152,7 @@ function hardware(root){
  box(root,silver,.011,.21,.016,.835,y,1.036)
  box(root,rubber,1.85,.033,.017,0,-1.337,.89)
  for(let i=0;i<13;i++)box(root,line,.014,.074,.006,-.832+.031*i,-1.187,.896,.003)
- batch(root)
+ if(!split)batch(root)
  return display
 }
 function profile(root,material,section,x,y,z,segments=80){
@@ -382,11 +382,11 @@ function door(wash){
  }
 }
 
-export function build(small=false){
+export function build(small=false,split=false){
  const scene=new T.Scene(),machine=new T.Group(),frame=new T.Group()
  const camera=new T.PerspectiveCamera(28,1,.08,30)
  scene.add(machine);machine.add(frame)
- const display=hardware(frame)
+ const display=hardware(frame,split)
  const wash=new T.Group();wash.position.set(0,-.115,.55);machine.add(wash)
  const rotor=tub(wash)
  const shirts=['#1b55cc','#d7f7ff','#ffc32c','#297fe6','#f6fbff'].map((c,i)=>garment(wash,c,i,small))

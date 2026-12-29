@@ -89,14 +89,20 @@ function start(){
   if(visible)scroll()
  })
  function fallback(){
+  renderer.dispose()
+  scene.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.map?.dispose();o.material.bumpMap?.dispose();o.material.dispose()}})
+  scene.environment.dispose()
   events.abort();size.disconnect();view.disconnect();cancelAnimationFrame(frame)
   track.classList.remove('ready');stage.tabIndex=-1;canvas.remove()
+  track.dispatchEvent(new window.Event('reelresume'))
  }
  on(canvas,'webglcontextlost',fallback)
+ on(track,'reelstop',fallback)
  try{
   stage.append(canvas);track.classList.add('ready');stage.tabIndex=0
   resize();progress=target
   size.observe(stage);size.observe(hero);view.observe(hero)
  }catch(err){fallback();throw err}
 }
+track.addEventListener('reelstart',start)
 try{start()}catch(error){console.warn('Bilas • menggunakan foto',error.message)}

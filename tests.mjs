@@ -54,6 +54,7 @@ const mock=readFileSync('src/main.js','utf8').replace(/^import .*$/gm,'')
 class Renderer{
  setPixelRatio(n){ratio=n}
  setSize(){}
+ dispose(){}
  render(){renderCount++}
 }
 class Observer{observe(){} disconnect(){}}
@@ -71,10 +72,11 @@ for(const p of [.32,.79,1,.18,0]){
 }
 motion.matches=true;motion.dispatchEvent(new dom.window.Event('change'))
 doc.querySelector('[data-phase=".97"]').click();flush()
-assert.equal(doc.querySelector('[data-phase][aria-pressed=true]').getAttribute('aria-label'),'Peras')
+assert.equal(doc.querySelector('[data-phase][aria-pressed=true]').getAttribute('aria-label'),'Tampak akhir')
 assert.equal(doc.querySelector('.phases').textContent.trim(),'')
 stage.querySelector('canvas').dispatchEvent(new dom.window.Event('webglcontextlost'))
 assert(!track.classList.contains('ready'))
 assert(renderCount>5)
 dom.window.close()
 console.log('PASS: scroll, reverse, stop, reduced motion, mobile pixel ratio, WebGL fallback (simulated DOM)')
+await import('./tests-reel.mjs')

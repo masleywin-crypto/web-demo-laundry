@@ -19,8 +19,17 @@
 <div class="actions"><button class="primary" data-order><i data-i="truck"></i>Jadwalkan Jemput</button><button class="outline" data-cost><i data-i="calculator"></i>Hitung Biaya</button></div>
 </div>
 <div class="machine-area">
-<div class="appliance" role="group" aria-label="Mesin cuci 3D. Geser mendatar atau gunakan tombol panah untuk memutar. Home mengembalikan sudut."></div>
-<div class="phases" aria-label="Tahap pencucian" role="group"><button data-phase=".14" aria-pressed="true" aria-label="Cuci"></button><button data-phase=".65" aria-label="Bilas"></button><button data-phase=".97" aria-label="Peras"></button></div>
+<div class="product">
+<div class="plinth"></div>
+<img class="poster" src="reel/cover.webp" width="800" height="640" fetchpriority="high" alt="Mesin cuci Bilas dengan pakaian berwarna di dalam tabung">
+<canvas class="film" width="800" height="640" aria-hidden="true" hidden></canvas>
+</div>
+<div class="appliance" role="group" aria-label="Mesin cuci 3D. Geser mendatar atau gunakan tombol panah untuk memutar. Home mengembalikan sudut." hidden></div>
+</div>
+<div class="wash-promise" aria-hidden="true">Satu mesin,<br><em>satu pelanggan.</em></div>
+<div class="scene-tools">
+<div class="phases" aria-label="Sudut mesin cuci" role="group"><button data-phase="0" aria-pressed="true" aria-label="Tampak awal"></button><button data-phase=".5" aria-label="Detail tabung"></button><button data-phase=".97" aria-label="Tampak akhir"></button></div>
+<button class="spin-mode" hidden aria-pressed="false"><svg viewBox="0 0 24 24" width="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 9a10 5 0 1 0 5-2M6 5 4 9l5 1"/></svg><span>Putar 360°</span></button>
 </div>
 <div class="seal"><span>Mulai dari</span><strong>8rb</strong><b>per kg</b></div>
 <div class="bubble b1"></div><div class="bubble b2"></div><div class="bubble b3"></div>
@@ -52,9 +61,5 @@
 <div id="bill" aria-live="polite"></div>
 <div class="buttons"><button type="button" id="back" hidden>Kembali</button><button type="button" class="primary" id="next">Pilih jadwal</button><button class="primary" id="review" hidden>Tinjau pesanan</button></div></form>
 <div id="summary" hidden><p id="disclaimer">Demo saja. Pesanan ini belum dikirim ke laundry.</p><pre id="message"></pre><div class="buttons"><button id="edit">Ubah</button><button class="primary" id="copy"><i data-i="copy"></i>Salin pesan</button><a class="primary" id="wa" hidden target="_blank" rel="noopener">WhatsApp</a></div><p role="status" id="status"></p></div></dialog><script>
-if(!navigator.connection?.saveData){
- const script=document.createElement('script')
- script.type='module';script.src='./washer.js'
- document.body.append(script)
-}
+if(!navigator.connection?.saveData) import('./cinema.js').catch(()=>{})
 </script></body></html>

@@ -26,3 +26,16 @@ Gunakan Node.js 24. Jalankan `npm ci`, `npm run build`, lalu `npm test`. Untuk p
 - Gunakan data contoh sampai area, jam, promo, kapasitas dan kebijakan disesuaikan. Halaman memakai noindex.
 
 Visual produk laundry dibuat dengan AI. Mesin 3D dibuat secara prosedural menggunakan Three.js. Lisensi Three.js, Scroll Craft, ikon Lucide dan font disertakan di dist.
+
+## Animasi mesin cuci
+
+Hero memakai poster dan 97 frame WebP transparan. Berkas di `dist/reel` sudah siap untuk Netlify. Mode seluler memuat 49 frame. Pilihan Putar 360° memuat Three.js secara terpisah pada perangkat dengan akselerasi WebGL 2. Mode hemat data menggunakan poster saja.
+
+Untuk merender ulang secara lokal dengan Node.js 24 dan Blender 4.3, jalankan perintah berikut dari root proyek. Gunakan direktori sementara kosong di luar repo. Proses ini terpisah dari build biasa.
+
+```sh
+node studio/export.mjs /tmp/bilas-studio
+blender -b -t 8 -P studio/render.py -- /tmp/bilas-studio 0 97 800 5
+node studio/pack.mjs /tmp/bilas-studio
+npm run build && npm test
+```
