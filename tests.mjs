@@ -35,7 +35,7 @@ for(const compact of [true,false]){
  assert(turn>6.28&&mx<1&&my<1)
  pose(.4);const a=machine.matrixWorld.clone();pose(.9);pose(.4);assert(a.equals(machine.matrixWorld))
 }
-await import('./tests-booking.cjs')
+await (await import('./tests-booking.cjs')).default
 
 // DOM integration with a renderer spy. No GPU or physical device required.
 const {JSDOM}=await import('jsdom')

@@ -42,3 +42,25 @@ Untuk audit menyeluruh gunakan `npm run --silent guidance -- legacy-scan . --jso
 - Untuk mesin 3D, ubah `src/main.js` dan `src/machine.js`. Muat WebGL hanya di beranda. Pertahankan gambar cadangan saat WebGL tidak tersedia atau mode hemat data aktif. Periksa gulir dua arah, perubahan preferensi gerak, kontrol keyboard, batas resolusi seluler dan penghentian render di luar layar.
 - Jalankan `npm run build && npm test` seperti pada Netlify. Periksa diff hasil build dan sertakan keluaran yang berubah. Untuk perubahan navigasi, buka langsung dan muat ulang rute bertingkat seperti `/layanan/kiloan/` serta `/faq/`. Pastikan aset relatif dan halaman lain tetap berfungsi.
 - Tes DOM memakai simulasi. Untuk perubahan visual, catat ukuran layar, browser dan jalur render yang benar-benar diperiksa. Laporkan hasil pengujian terpisah dari status push dan deployment.
+
+## Audit alur yang rentan gagal
+
+Adaptasi [19 skenario Cyberlean](https://www.tiktok.com/@cyberlean404/video/7723819668338642198). Untuk tiap alur yang berubah, pilih skenario yang sesuai. Telusuri masukan, perubahan state, efek samping dan pemulihan. Gunakan data fiktif dan simulasi lokal untuk transaksi, izin, penghapusan dan gangguan jaringan.
+
+| Skenario | Perilaku yang perlu dibuktikan |
+| --- | --- |
+| 1. Kembali saat membayar | Periksa status transaksi sebelum mencoba ulang. Satu tindakan bisnis hanya menghasilkan satu tagihan. |
+| 2–3. Nama beremoji dan teks 5.000 kata | Pastikan Unicode tetap utuh, batas panjang jelas, dan konten tidak menutup kontrol. |
+| 4, 17. Offline dan sinyal buruk | Uji putus sebelum dan setelah pengiriman. Jangan tampilkan sukses palsu. Pemulihan tidak menggandakan aksi. |
+| 5–7, 11. Rotasi, teks besar, tema gelap dan layar lipat | Saat formulir terisi, ubah orientasi, lebar, zoom 200% dan tema. Periksa kontras, fokus, isi dan jangkauan tombol. |
+| 8–10, 13. Daftar dua kali, email kosong, spasi pada sandi dan alamat email privat | Cegah akun ganda, validasi kolom wajib, pertahankan sandi persis sesuai masukan dan terima alamat relay yang valid. |
+| 12. Izin ditolak | Tolak izin yang dibutuhkan dan buktikan jalur alternatif berfungsi, misalnya salin manual. |
+| 14. Berhenti di tengah proses | Coba kembali, tutup dan buka ulang. Cek pilihan yang masih valid, privasi data dan status penyelesaian. |
+| 15–16. Zona waktu dan tulisan Arab | Uji pergantian hari dalam zona bisnis, teks kanan-ke-kiri, angka dan tanggal campuran. |
+| 18–19. Daftar lagi setelah penghapusan dan dua perangkat | Uji isolasi data lama, sesi usang dan konflik perubahan di dua sesi uji. |
+
+Catat hasil sebagai lulus, gagal, belum diuji, atau tidak relevan beserta alasannya. Untuk setiap kegagalan tulis dampak, lokasi kode, cara reproduksi, harapan dan hasil aktual. Urutkan berdasarkan risiko kehilangan data, transaksi ganda dan hambatan pengguna. Tambahkan tes regresi yang dapat diulang. Bedakan pemeriksaan kode, simulasi DOM dan pengujian nyata. Saat diminta audit saja, laporkan temuan tanpa mengubah perilaku produk.
+
+Bilas hanya menyiapkan draf. Tandai login, pembayaran, sinkronisasi akun dan penghapusan akun sebagai tidak relevan selama fitur tersebut belum ada. Untuk jadwal gunakan WIB. Periksa pilihan slot setelah kembali ke kalkulator dan saat mengganti express.
+
+Uji regresi jadwal reguler dengan memilih 14.00–17.00, menekan Kembali, lalu membuka Pilih jadwal lagi tanpa mengubah layanan. Slot sore harus tetap dipilih. Jika berubah menjadi 08.00–11.00, periksa pembuatan ulang opsi di `dist/app.js` pada handler `#next`. Saat beralih ke express, hanya slot pagi yang valid.
